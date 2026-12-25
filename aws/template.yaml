@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Refreshes the company numbers when you run it by hand. Nothing starts it on its own.
+
+Resources:
+  Results:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  Refresh:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: Downloads the numbers from the SEC, cleans them and saves them to S3
+      Code: ../package
+      Handler: handler.handler
+      Runtime: python3.12
+      MemorySize: 1024
+      Timeout: 180
+      Role: !GetAtt RefreshRole.Arn
+      Environment:
+        Variables:
+          BUCKET: !Ref Results
+
+  RefreshLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${Refresh}
+      RetentionInDays: 7
+
+  RefreshRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: save-results
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub ${Results.Arn}/results.json
+
+Outputs:
+  Function:
+    Value: !Ref Refresh
+  Bucket:
+    Value: !Ref Results

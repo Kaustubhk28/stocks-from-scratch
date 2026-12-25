@@ -1,0 +1,22 @@
+{
+  "AAPL": ["Apple", 320193],
+  "AMZN": ["Amazon", 1018724],
+  "BRK-B": ["Berkshire Hathaway", 1067983],
+  "CSCO": ["Cisco", 858877],
+  "DIS": ["Disney", 1744489],
+  "GOOGL": ["Alphabet (Google)", 1652044],
+  "JNJ": ["Johnson & Johnson", 200406],
+  "JPM": ["JPMorgan Chase", 19617],
+  "KO": ["Coca-Cola", 21344],
+  "MA": ["Mastercard", 1141391],
+  "META": ["Meta", 1326801],
+  "MSFT": ["Microsoft", 789019],
+  "NFLX": ["Netflix", 1065280],
+  "NVDA": ["NVIDIA", 1045810],
+  "PFE": ["Pfizer", 78003],
+  "PG": ["Procter & Gamble", 80424],
+  "PYPL": ["PayPal", 1633917],
+  "TSLA": ["Tesla", 1318605],
+  "V": ["Visa", 1403161],
+  "WMT": ["Walmart", 104169]
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks from Scratch</title>
+<meta name="description" content="Learn how stocks work by looking at 20 real companies, with every tricky word explained.">
+<meta property="og:title" content="Stocks from Scratch">
+<meta property="og:description" content="Learn how stocks work by looking at 20 real companies, with every tricky word explained.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaustubhk28.github.io/stocks-from-scratch/">
+<meta property="og:image" content="https://kaustubhk28.github.io/stocks-from-scratch/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Stocks from Scratch</h1>
+  <p class="lead">Learn how stocks work by looking at real companies. Tap any <button type="button" class="word" popovertarget="meaning" data-word="dotted">dotted word</button> to see what it means.</p>
+</header>
+
+<main>
+  <section class="start">
+    <div>
+      <h2>What is a stock?</h2>
+      <p>A stock is a small piece of a company. Apple is split into about <data value="AAPL|shares|year|2026-09-26">14.7 billion</data> pieces, called <button type="button" class="word" popovertarget="meaning" data-word="shares">shares</button>.</p>
+      <p>You make money if the price goes up, or if the company pays a <button type="button" class="word" popovertarget="meaning" data-word="dividend">dividend</button>. If the price drops, you can lose money, and nobody has to pay you back.</p>
+    </div>
+    <div class="ask">
+      <p>In one quarter of 2026, Walmart sold 14 times as much as Coca-Cola. How much profit did it make?</p>
+      <div class="answers" id="answers">
+        <button type="button">14 times as much</button>
+        <button type="button">5 times as much</button>
+        <button type="button" data-right>1.2 times as much</button>
+      </div>
+      <p id="reply" role="status"></p>
+      <template id="answer">Walmart sold <data value="WMT|sales|quarter|2026-10-31">$188.8 billion</data> and kept <data value="WMT|profit|quarter|2026-10-31">$4.9 billion</data>. Coca-Cola sold <data value="KO|sales|quarter|2026-10-02">$13.4 billion</data> and kept <data value="KO|profit|quarter|2026-10-02">$4.0 billion</data>. So always look at both.</template>
+    </div>
+  </section>
+
+  <section id="company">
+    <h2>How is the company doing?</h2>
+    <div class="tools">
+      <label>Company <select id="pick"></select></label>
+      <div class="switch" id="by" role="group" aria-label="Show results by">
+        <button type="button" value="years" aria-pressed="true">Years</button>
+        <button type="button" value="quarters" aria-pressed="false">Quarters</button>
+      </div>
+    </div>
+    <div class="look">
+      <div>
+        <div class="chart" id="results" tabindex="0" role="group" aria-label="Sales and profit chart. Use the left and right arrow keys to read each bar."></div>
+        <p class="day" id="result" aria-live="polite"></p>
+        <p class="note key" id="key" hidden><i></i>First reported. Companies sometimes update a past year later.</p>
+        <details>
+          <summary>See the numbers in a table</summary>
+          <div class="scroll"><table id="table"></table></div>
+        </details>
+      </div>
+      <div>
+        <h3 id="name"></h3>
+        <dl class="facts">
+          <div><dt>Sales</dt><dd id="sales"></dd><dd class="why" id="sales-why"></dd></div>
+          <div><dt>Profit</dt><dd id="profit"></dd><dd class="why" id="profit-why"></dd></div>
+          <div id="price-row"><dt><label for="price">Today’s share price</label></dt><dd>$ <input type="number" id="price" min="0.01" step="0.01" inputmode="decimal"></dd><dd class="why" id="price-why" aria-live="polite"></dd></div>
+        </dl>
+        <p class="note" id="report"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2>What has the price done?</h2>
+    <div class="open">
+      <label class="main" for="file">Open a price file</label>
+      <input type="file" id="file" accept=".csv,.txt,text/csv">
+      <p id="source"></p>
+    </div>
+    <p class="failed" id="problem" role="alert" hidden></p>
+    <details>
+      <summary>Where do I get a price file?</summary>
+      <ol>
+        <li>Look up a stock on a finance site, such as <a href="https://www.nasdaq.com/market-activity/stocks">Nasdaq’s</a>, and open Historical Data.</li>
+        <li>Choose the longest time span you can, and download it as a CSV file.</li>
+        <li>Open it here. The file stays on your device.</li>
+      </ol>
+    </details>
+    <div class="tools">
+      <label>Period <select id="period"></select></label>
+      <div class="switch" id="view" role="group" aria-label="Show">
+        <button type="button" value="price" aria-pressed="true">Price</button>
+        <button type="button" value="averages" aria-pressed="false">Moving averages</button>
+        <button type="button" value="bands" aria-pressed="false">Bollinger Bands</button>
+      </div>
+    </div>
+    <div class="look">
+      <div id="views">
+        <div id="price-view">
+          <p id="price-text"></p>
+          <div class="chart" id="price-chart" aria-label="Price chart. Use the left and right arrow keys to read each day."></div>
+          <div id="volume">
+            <h3><button type="button" class="word" popovertarget="meaning" data-word="volume">Shares traded each day</button></h3>
+            <div class="chart" id="volume-chart" aria-label="Volume chart. Use the left and right arrow keys to read each day."></div>
+          </div>
+        </div>
+        <div id="averages-view">
+          <p id="averages-text"></p>
+          <div class="chart" id="averages-chart" aria-label="Moving averages chart. Use the left and right arrow keys to read each day."></div>
+        </div>
+        <div id="bands-view">
+          <p id="bands-text"></p>
+          <div class="chart" id="bands-chart" aria-label="Bollinger Bands chart. Use the left and right arrow keys to read each day."></div>
+        </div>
+        <p class="note" id="short" hidden></p>
+      </div>
+      <div>
+        <dl class="facts" id="numbers"></dl>
+        <button type="button" class="plain" id="print">Save or print this report</button>
+      </div>
+    </div>
+    <p class="note">These charts show what a price already did. They can’t tell you what it will do next.</p>
+  </section>
+
+  <section>
+    <h2>Before you buy</h2>
+    <dl class="checklist">
+      <div><dt>Spread your money out</dt><dd>One company can have a terrible year. Pfizer’s sales fell from <data value="PFE|sales|year|2022-12-31">$101.2 billion</data> to <data value="PFE|sales|year|2023-12-31">$59.6 billion</data> in 2023. An <button type="button" class="word" popovertarget="meaning" data-word="fund">index fund</button> holds many companies at once.</dd></div>
+      <div><dt>Only use money you can leave alone</dt><dd>Prices can stay down for years. <a href="https://www.finra.org/investors/insights/getting-started-investing">Pay off debts and save for emergencies</a> first.</dd></div>
+      <div><dt>Check the broker and the fees</dt><dd>Look up your <button type="button" class="word" popovertarget="meaning" data-word="broker">broker</button> on <a href="https://brokercheck.finra.org/">BrokerCheck</a>, which is free. On $100,000 growing 4% a year, a 1% yearly fee costs <a href="https://www.finra.org/investors/investing/investing-basics/fees-commissions">about $28,000 over 20 years</a>.</dd></div>
+      <div><dt>Expect taxes</dt><dd>In the US, you usually pay tax when you sell for a profit. Holding for <a href="https://www.irs.gov/taxtopics/tc409">more than a year</a> usually means a lower rate.</dd></div>
+      <div><dt>Walk away from promises</dt><dd>Guaranteed returns and pressure to decide today are <a href="https://www.finra.org/investors/protect-your-money/watch-red-flags">warning signs of fraud</a>.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>This is for learning. It isn’t advice about what to buy or sell.</p>
+  <p>Company numbers: reports filed with the <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC</a><span id="newest"></span>. Example prices: <a href="https://github.com/datasets/oil-prices">U.S. Energy Information Administration</a>. Made by <a href="https://kaustubhk28.github.io">Kaustubh Khedekar</a>.</p>
+</footer>
+<div id="meaning" popover autofocus tabindex="-1"></div>
+<script src="app.js"></script>
+</body>
+</html>
